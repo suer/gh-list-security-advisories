@@ -142,7 +142,7 @@ func writeErrorLog(err error) (string, error) {
 	if createErr != nil {
 		return "", createErr
 	}
-	defer f.Close()
+	defer func() { _ = f.Close() }()
 	if _, writeErr := f.WriteString(err.Error() + "\n"); writeErr != nil {
 		return "", writeErr
 	}
