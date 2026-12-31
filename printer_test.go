@@ -30,7 +30,9 @@ func captureStdout(t *testing.T, f func()) string {
 
 	f()
 
-	w.Close()
+	if err := w.Close(); err != nil {
+		t.Fatalf("w.Close() failed: %v", err)
+	}
 	var buf bytes.Buffer
 	if _, err := io.Copy(&buf, r); err != nil {
 		t.Fatalf("io.Copy() failed: %v", err)
