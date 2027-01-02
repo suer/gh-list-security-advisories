@@ -49,10 +49,7 @@ func (p *ProgressBar) render(frame string) {
 		fmt.Fprintf(os.Stderr, "\r%s Fetching repositories...", frame)
 		return
 	}
-	filled := int(float64(current) / float64(total) * barWidth)
-	if filled > barWidth {
-		filled = barWidth
-	}
+	filled := min(int(float64(current)/float64(total)*barWidth), barWidth)
 	bar := make([]rune, barWidth)
 	for i := range bar {
 		if i < filled {
